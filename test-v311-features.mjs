@@ -22,8 +22,8 @@ function check(name, cond, detail) {
 // ---- 日期归一化 ----
 check("12月1日 → 12-01", normalizeChineseDates("12月1日") === "12-01", normalizeChineseDates("12月1日"));
 check("2026年12月1日 → 2026-12-01", normalizeChineseDates("2026年12月1日") === "2026-12-01", normalizeChineseDates("2026年12月1日"));
-check("保留句子其它部分", normalizeChineseDates("12月1日 涨停 89") === "12-01 涨停 89", normalizeChineseDates("12月1日 涨停 89"));
-check("无日期不变", normalizeChineseDates("止损纪律") === "止损纪律");
+check("保留句子其它部分", normalizeChineseDates("12月1日 异动 89") === "12-01 异动 89", normalizeChineseDates("12月1日 异动 89"));
+check("无日期不变", normalizeChineseDates("阈值纪律") === "阈值纪律");
 
 // ---- 短语加成 ----
 const cfg = { ...DEFAULT_RETRIEVAL, phraseBoost: 0.6, phraseWindow: 30 };
@@ -49,7 +49,7 @@ const docs2 = [
   { id: "d1.md", body: "# 2026-12-02\n\n同源 12-01→今日 72→89，封板率 0.562→0.695。", headings: "2026-12-02" },
   { id: "d2.md", body: "# 其它\n\n这里没有日期。", headings: "其它" },
 ];
-const r2 = retrieve({ docs: docs2, indexRows: [], triggers: [], metaByFile: new Map(), query: "12月1日 涨停多少", retrieval: cfg });
+const r2 = retrieve({ docs: docs2, indexRows: [], triggers: [], metaByFile: new Map(), query: "12月1日 异动多少", retrieval: cfg });
 check("中文日期查询命中 ISO 日期文档", r2.hits[0] && r2.hits[0].file === "d1.md", JSON.stringify(r2.hits.slice(0, 2).map((h) => h.file)));
 
 console.log("\n" + "=".repeat(60));

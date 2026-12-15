@@ -79,12 +79,12 @@ try {
   check('memory_stats 返回 text 且非空', statsText.length > 0, statsText.slice(0, 60))
   check('memory_stats 报出真实库路径', statsText.includes(HUB))
 
-  const search = await client.callTool({ name: 'memory_search', arguments: { query: '回测 纪律', limit: 3 } })
+  const search = await client.callTool({ name: 'memory_search', arguments: { query: '校验 纪律', limit: 3 } })
   const searchText = search.content?.[0]?.text || ''
   check('memory_search 有返回', searchText.length > 0)
   const hitCount = /命中 (\d+) 篇/.exec(searchText)
   check('memory_search 命中数 > 0（口语查询可用）', hitCount && Number(hitCount[1]) > 0, hitCount ? hitCount[0] : '无命中数字')
-  console.log(`     ${hitCount ? hitCount[0] : '?'}  ← "回测 纪律"`)
+  console.log(`     ${hitCount ? hitCount[0] : '?'}  ← "校验 纪律"`)
 
   const recall = await client.callTool({ name: 'memory_recall', arguments: { file: 'example-report-2026-01-01.md', budgetTokens: 500 } })
   const recallText = recall.content?.[0]?.text || ''
@@ -111,7 +111,7 @@ try {
   check('profile 目录无新文件生成', !existsSync(path.join(HUB, 'e2e-should-not-exist.md')))
 
   console.log('\n== 5. 并发（多 Agent 同时读）==')
-  const queries = ['尾盘 宽基', '止损 设置', '研究族 结论', '插件 安装', '持仓 怎么样']
+  const queries = ['尾盘 宽基', '阈值 设置', '研究族 结论', '插件 安装', '条目 怎么样']
   const results = await Promise.all(
     queries.map((q) => client.callTool({ name: 'memory_search', arguments: { query: q, limit: 3 } })),
   )

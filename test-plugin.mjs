@@ -399,7 +399,7 @@ fs.writeFileSync(
 // 给 memory_consolidate 准备一篇带事件日与代码的日志
 fs.writeFileSync(
   path.join(tmpDir, "daily-2026-12-02.md"),
-  "---\nname: daily-2026-12-02\ndescription: 当日复盘\nmetadata:\n  type: project\n  lastVerified: 2026-12-10\n---\n\n# 2026-12-02\n\n600000 通过，仓位 10%。\n",
+  "---\nname: daily-2026-12-02\ndescription: 当日复盘\nmetadata:\n  type: project\n  lastVerified: 2026-12-10\n---\n\n# 2026-12-02\n\n600000 通过，权重 10%。\n",
   "utf8",
 );
 
@@ -489,7 +489,7 @@ await write.execute(
   {
     name: "daily-2026-12-02",
     description: "当日复盘（更新）",
-    body: "# 2026-12-02\n\n600000 通过，仓位 12%。\n",
+    body: "# 2026-12-02\n\n600000 通过，权重 12%。\n",
     type: "project",
     confirm: true,
     overwrite: true,

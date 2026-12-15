@@ -181,7 +181,7 @@ async function main() {
       try {
         await Promise.all(clients.map((c) => c.init()))
         const rs = await Promise.all(
-          clients.map((c) => c.send('tools/call', { name: 'memory_search', arguments: { query: '止损 设置', limit: 5 } })),
+          clients.map((c) => c.send('tools/call', { name: 'memory_search', arguments: { query: '阈值 设置', limit: 5 } })),
         )
         const timeouts = rs.filter((r) => r && r.__timeout).length
         const errs = rs.filter((r) => r?.error).length
@@ -215,7 +215,7 @@ async function main() {
           }),
         )
         const readPs = rds.map((c) =>
-          c.send('tools/call', { name: 'memory_search', arguments: { query: '止损 设置', limit: 3 } }),
+          c.send('tools/call', { name: 'memory_search', arguments: { query: '阈值 设置', limit: 3 } }),
         )
         const [wrs, rrs] = await Promise.all([Promise.all(writePs), Promise.all(readPs)])
         const wOk = wrs.filter((r) => /已写入/.test(textOf(r))).length

@@ -100,7 +100,7 @@ try {
   // ---------- A. 只读并发 ----------
   console.log('== A. 只读并发（12 个 Agent 同时查）==')
   agents = await Promise.all(Array.from({ length: 12 }, (_, i) => makeAgent('r' + i)))
-  const rq = ['止损 设置', '尾盘 宽基', '研究族 结论', '插件 失败', '回测 纪律', '持仓 怎么样']
+  const rq = ['阈值 设置', '尾盘 宽基', '研究族 结论', '插件 失败', '校验 纪律', '条目 怎么样']
   const readResults = await Promise.all(
     agents.map((c, i) =>
       c.callTool({ name: 'memory_search', arguments: { query: rq[i % rq.length], limit: 3 } }),

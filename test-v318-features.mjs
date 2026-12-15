@@ -22,7 +22,7 @@ function check(name, cond, detail) {
 const docs = [
   {
     id: "quant-2026-12-02.md",
-    body: "# 2026-12-02\n\n600000 通过，仓位 10%。",
+    body: "# 2026-12-02\n\n600000 通过，权重 10%。",
     headings: "",
   },
   {

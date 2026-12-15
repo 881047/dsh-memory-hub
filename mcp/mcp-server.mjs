@@ -251,7 +251,7 @@ function loadStore() {
   const triggerText = existsSync(join(HUB, '.triggers.md')) ? readFileSync(join(HUB, '.triggers.md'), 'utf8') : ''
   // 2026-12-14 代码审查：**必须加载人工别名**，否则 MCP 与插件检索结果不一致。
   // 实测差异：插件传 manualAliases（来自 .entity-aliases.json），MCP 传 undefined
-  // ⇒ 「中石油」这类靠别名映射到代码（600000）的查询，在 DSH 里能命中、
+  // ⇒ 「示例甲」这类靠别名映射到代码（600000）的查询，在 DSH 里能命中、
   //   从 Claude Code / Cursor 连进来却查不到。中央大脑不该有两套结果。
   let manualAliases = null
   const aliasPath = join(HUB, '.entity-aliases.json')
@@ -340,7 +340,7 @@ function retrieval() {
     triggers: parseTriggers(s.triggerText),
     indexRows: parseIndex(s.indexText),
     metaByFile: s.metaByFile,
-    // 与插件保持一致：别名表必须传，否则「中石油」这类查询在 MCP 侧查不到
+    // 与插件保持一致：别名表必须传，否则「示例甲」这类查询在 MCP 侧查不到
     manualAliases: s.manualAliases,
     retrieval: {},
   })

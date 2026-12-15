@@ -80,14 +80,14 @@ console.log("\n== 3. 取值冲突扫描 ==");
 
 {
   const p = prep([
-    { id: "old.md", body: "回测基线：0.5\n这是旧口径。" },
-    { id: "new.md", body: "回测基线：0.8\n这是新口径。" },
-    { id: "same.md", body: "回测基线：0.8\n与 new 相同。" },
+    { id: "old.md", body: "校验基线：0.5\n这是旧口径。" },
+    { id: "new.md", body: "校验基线：0.8\n这是新口径。" },
+    { id: "same.md", body: "校验基线：0.8\n与 new 相同。" },
   ]);
-  const r = p.search("回测基线");
+  const r = p.search("校验基线");
   const oldHit = r.hits.find((h) => h.file === "old.md");
   const newHit = r.hits.find((h) => h.file === "new.md");
-  check("旧篇被标出冲突", oldHit && oldHit.conflicts.length === 1 && oldHit.conflicts[0].key === "回测基线", JSON.stringify(oldHit && oldHit.conflicts));
+  check("旧篇被标出冲突", oldHit && oldHit.conflicts.length === 1 && oldHit.conflicts[0].key === "校验基线", JSON.stringify(oldHit && oldHit.conflicts));
   check("冲突对象指向取值不同的新篇", oldHit && oldHit.conflicts[0].others.some((o) => o.file === "new.md" && o.value === "0.8"), JSON.stringify(oldHit && oldHit.conflicts[0]));
   check("取值相同的两篇不算冲突", newHit && newHit.conflicts.every((c) => c.others.every((o) => o.value !== "0.8")), JSON.stringify(newHit && newHit.conflicts));
 }
@@ -115,13 +115,13 @@ console.log("\n== 4. 日期意图 ==");
 console.log("\n== 5. 正文哈希去重 ==");
 
 {
-  const longBody = "回测纪律：必须使用同一套数据口径。".repeat(80);
+  const longBody = "校验纪律：必须使用同一套数据口径。".repeat(80);
   const p = prep([
     { id: "copy-a.md", title: "副本 A", summary: "摘要完全不同 A", body: longBody },
     { id: "copy-b.md", title: "副本 B", summary: "摘要完全不同 B", body: longBody },
     { id: "other.md", title: "其他", summary: "别的内容", body: "完全无关的另一篇文档。" },
   ]);
-  const r = p.search("回测纪律");
+  const r = p.search("校验纪律");
   const keeper = r.hits.find((h) => h.file === "copy-a.md" || h.file === "copy-b.md");
   check("正文相同的副本被折叠", r.hits.filter((h) => h.file.startsWith("copy-")).length === 1, JSON.stringify(r.hits.map((h) => h.file)));
   check("折叠清单记录了另一篇", keeper && keeper.duplicates.length === 1, JSON.stringify(keeper && keeper.duplicates));
@@ -131,11 +131,11 @@ console.log("\n== 6. 短关键词与共现扩展 ==");
 
 {
   const p = prep([
-    { id: "a.md", body: "止损纪律：单笔亏损超过 2% 必须离场。" },
-    { id: "b.md", body: "仓位管理：单票不超过三成。" },
+    { id: "a.md", body: "阈值纪律：单笔亏损超过 2% 必须离场。" },
+    { id: "b.md", body: "权重管理：单票不超过三成。" },
   ]);
-  const r = p.search("止损");
-  check("单个关键词「止损」不再返回 0 篇", r.hits.length >= 1 && r.hits[0].file === "a.md", JSON.stringify(r.hits.map((h) => h.file)));
+  const r = p.search("阈值");
+  check("单个关键词「阈值」不再返回 0 篇", r.hits.length >= 1 && r.hits[0].file === "a.md", JSON.stringify(r.hits.map((h) => h.file)));
 }
 
 {
@@ -186,10 +186,10 @@ console.log("\n== 7. 否定词与时间意图 ==");
 
 {
   const p = prep([
-    { id: "old.md", date: "2026-10-01", body: "回测结论：A 版本年化 5%。" },
-    { id: "new.md", date: "2026-12-01", body: "回测结论：B 版本年化 8%。" },
+    { id: "old.md", date: "2026-10-01", body: "校验结论：A 版本年化 5%。" },
+    { id: "new.md", date: "2026-12-01", body: "校验结论：B 版本年化 8%。" },
   ]);
-  const r = p.search("最新的回测结论");
+  const r = p.search("最新的校验结论");
   check("问「最新」时优先返回日期更新的记忆", r.hits.length >= 2 && r.hits[0].file === "new.md", r.hits.map((h) => h.file).join(","));
 }
 

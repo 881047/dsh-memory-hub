@@ -137,9 +137,9 @@ console.log("\n== 3. memory_recall section 按标题取节 ==");
       "",
       "# 总标题",
       "",
-      "## 回测纪律",
+      "## 校验纪律",
       "",
-      "这是回测纪律的内容，包含独特的词：回测纪律正文标记。",
+      "这是校验纪律的内容，包含独特的词：校验纪律正文标记。",
       "",
       "### 细则",
       "",
@@ -155,14 +155,14 @@ console.log("\n== 3. memory_recall section 按标题取节 ==");
   const recall = tools.find((t) => t.name === "memory_recall");
 
   const s1 = await recall.execute({ file: "sections.md", section: "部署流程" }, {});
-  check("按标题取到该节", /部署标记/.test(s1) && /回测纪律正文标记/.test(s1) === false, s1.slice(0, 120));
+  check("按标题取到该节", /部署标记/.test(s1) && /校验纪律正文标记/.test(s1) === false, s1.slice(0, 120));
   check("节标题行被回报", /\*\*章节\*\*：部署流程/.test(s1), s1.split("\n").slice(0, 4).join(" | "));
 
   const s2 = await recall.execute({ file: "sections.md", section: "细则" }, {});
   check("子节在下一个同级/更高级标题前结束", /细则标记/.test(s2) && /部署标记/.test(s2) === false, s2.slice(0, 160));
 
   const s3 = await recall.execute({ file: "sections.md", section: "不存在的章节" }, {});
-  check("找不到标题时列出可用标题", /可用标题/.test(s3) && /回测纪律/.test(s3), s3.slice(0, 160));
+  check("找不到标题时列出可用标题", /可用标题/.test(s3) && /校验纪律/.test(s3), s3.slice(0, 160));
   fs.rmSync(dir, { recursive: true, force: true });
 }
 

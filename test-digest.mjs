@@ -22,11 +22,11 @@ const meta = new Map([
 const docs = [
   {
     id: "a.md",
-    body: "# 2026-12-02\n\n600000 通过，仓位 12%。\n600001 否决。\n今天天气不错。\n",
+    body: "# 2026-12-02\n\n600000 通过，权重 12%。\n600001 否决。\n今天天气不错。\n",
   },
   {
     id: "b.md",
-    body: "600000 通过，仓位 12%。\n", // 双上游逐字副本
+    body: "600000 通过，权重 12%。\n", // 双上游逐字副本
   },
   { id: "c.md", body: "# 2026-11-20\n600010 观察。\n" },
 ];
@@ -54,7 +54,7 @@ const empty = buildDigest([{ id: "x.md", body: "# 2026-12-02\n\n无事发生。\
 check("无事实句时 items 为空", empty.items.length === 0, JSON.stringify(empty));
 
 const undated = buildDigest(
-  [{ id: "u.md", body: "600000 通过，仓位 10%。\n" }],
+  [{ id: "u.md", body: "600000 通过，权重 10%。\n" }],
   new Map([["u.md", { lastVerified: "2026-12-02" }]]),
   { days: 7 },
 );
@@ -68,7 +68,7 @@ check(
 
 const low = buildDigest(
   [
-    { id: "f.md", body: "# 2026-12-04\n\n600000 通过，仓位 10%。\n" },
+    { id: "f.md", body: "# 2026-12-04\n\n600000 通过，权重 10%。\n" },
     { id: "e1.md", body: "# 2026-12-04\n\n今天无事。\n" },
     { id: "e2.md", body: "# 2026-12-04\n\n正常开盘。\n" },
     { id: "e3.md", body: "# 2026-12-04\n\n收盘。\n" },

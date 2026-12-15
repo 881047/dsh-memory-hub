@@ -17,7 +17,7 @@
 - [原子写要保留 symlink](feedback-atomic-write-breaks-symlinks.md) — 原子写（tmp+rename）会把 symlink 替换成普通文件；要写到链接目标。（当用临时文件+重命名做原子写、目标可能是 symlink 时）
 
 ## 四、Reference（去哪找东西）
-- [Windows 计划任务无窗运行](win-scheduled-tasks-silent.md) — Windows 计划任务弹窗的静默办法：用 SYSTEM 账户或用隐藏窗口包装器启动。（当要创建 Windows 计划任务且不想弹窗时）
+- [Windows 计划任务无窗运行](win-scheduled-tasks-silent.md) — Windows 计划任务弹窗的静默办法：用 SYSTEM 账号或用隐藏窗口包装器启动。（当要创建 Windows 计划任务且不想弹窗时）
 - [写 bat 文件时路径会被吃掉](write-bat-byte-safety.md) — write bat 文件时反斜杠会被转义吞掉，必须按字节写或用替换符。（当要生成 .bat/.cmd 批处理文件时）
 - [拒答屏障示例](example-abstain-guard.md) — 示例：库里没有的东西要明确说没有（拒答）。（当查询明显没有对应记忆时）
 - [词法近似示例](example-lexical-note.md) — 示例：LexicalNote 是 ASCII 标识符，区分大小写。（当要查 LexicalNote 时）

@@ -82,7 +82,7 @@ const DOCS = [
     name: 'win-scheduled-tasks-silent',
     type: 'reference',
     title: 'Windows 计划任务无窗运行',
-    desc: 'Windows 计划任务弹窗的静默办法：用 SYSTEM 账户或用隐藏窗口包装器启动。',
+    desc: 'Windows 计划任务弹窗的静默办法：用 SYSTEM 账号或用隐藏窗口包装器启动。',
     trigger: '当要创建 Windows 计划任务且不想弹窗时',
     body: [
       '## Windows 计划任务无窗运行',

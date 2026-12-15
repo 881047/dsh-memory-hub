@@ -2,7 +2,7 @@
  * test-v3-features.mjs — v3.0 检索能力回归
  *
  * 覆盖：
- *   1. 显式别名扩展（A股 → 文件名 stem）
+ *   1. 显式别名扩展（示例域 → 文件名 stem）
  *   2. ASCII 多词拼接匹配（DEMO DOC → example-project）
  *   3. 近似副本折叠（同摘要两份只占一个坑，并标注已折叠）
  *   4. supersedes 失效链（旧篇降权 + 标注被谁取代）
@@ -32,18 +32,18 @@ const meta = (extra) => ({ type: "project", kind: "semantic", tier: "on-demand",
 console.log("\n== 1. 显式别名扩展 ==");
 {
   const docs = [
-    doc("example-project-strategy.md", "A股策略", "# A股策略\n\n选股与风控的执行口径。"),
+    doc("example-project-strategy.md", "示例域策略", "# 示例域策略\n\n选股与风控的执行口径。"),
     doc("unrelated.md", "无关", "# 无关\n\n完全无关的内容。"),
   ];
   const indexRows = [
-    { file: "example-project-strategy.md", title: "A股策略", summary: "选股与风控" },
+    { file: "example-project-strategy.md", title: "示例域策略", summary: "选股与风控" },
     { file: "unrelated.md", title: "无关", summary: "无关" },
   ];
   const metaByFile = new Map([
-    ["example-project-strategy.md", meta({ aliases: ["A股", "example-project"] })],
+    ["example-project-strategy.md", meta({ aliases: ["示例域", "example-project"] })],
     ["unrelated.md", meta()],
   ]);
-  const r = retrieve({ docs, indexRows, triggers: [], metaByFile, query: "A股" });
+  const r = retrieve({ docs, indexRows, triggers: [], metaByFile, query: "示例域" });
   check("别名查询命中对应篇", r.hits.some((h) => h.file === "example-project-strategy.md"), r.hits.map((h) => h.file).join(","));
   check("别名命中走文件名通道", r.hits.find((h) => h.file === "example-project-strategy.md")?.lanes.includes("E"));
   check("别名不误伤无关篇", !r.hits.some((h) => h.file === "unrelated.md"));
@@ -53,12 +53,12 @@ console.log("\n== 1. 显式别名扩展 ==");
 console.log("\n== 2. ASCII 多词拼接匹配（DEMO DOC → example-project）==");
 {
   const docs = [
-    doc("demodoc-notes.md", "ECO 纪律", "# ECO 纪律\n\n回测口径与参数冻结。"),
-    doc("noise-strong.md", "无关强匹配", "# 无关强匹配\n\nnew eco ".repeat(20)),
+    doc("demodoc-notes.md", "DEMO 纪律", "# DEMO 纪律\n\n校验口径与参数冻结。"),
+    doc("noise-strong.md", "无关强匹配", "# 无关强匹配\n\ndemo doc ".repeat(20)),
   ];
   const indexRows = [
-    { file: "demodoc-notes.md", title: "ECO 纪律", summary: "DEMO DOC 项目的回测纪律" },
-    { file: "noise-strong.md", title: "无关强匹配", summary: "new eco 相关词很多但主题无关" },
+    { file: "demodoc-notes.md", title: "DEMO 纪律", summary: "DEMO DOC 项目的校验纪律" },
+    { file: "noise-strong.md", title: "无关强匹配", summary: "demo doc 相关词很多但主题无关" },
   ];
   const metaByFile = new Map([
     ["demodoc-notes.md", meta()],
@@ -101,18 +101,18 @@ console.log("\n== 3. 近似副本折叠 ==");
 console.log("\n== 4. supersedes 失效链 ==");
 {
   const docs = [
-    doc("old-baseline.md", "旧基线", "# 旧基线\n\n回测基线是 0.5。"),
-    doc("new-baseline.md", "新基线", "# 新基线\n\n回测基线是 0.8。"),
+    doc("old-baseline.md", "旧基线", "# 旧基线\n\n校验基线是 0.5。"),
+    doc("new-baseline.md", "新基线", "# 新基线\n\n校验基线是 0.8。"),
   ];
   const indexRows = [
-    { file: "old-baseline.md", title: "旧基线", summary: "旧的回测基线" },
-    { file: "new-baseline.md", title: "新基线", summary: "新的回测基线" },
+    { file: "old-baseline.md", title: "旧基线", summary: "旧的校验基线" },
+    { file: "new-baseline.md", title: "新基线", summary: "新的校验基线" },
   ];
   const metaByFile = new Map([
     ["old-baseline.md", meta()],
     ["new-baseline.md", meta({ supersedes: ["old-baseline.md"] })],
   ]);
-  const r = retrieve({ docs, indexRows, triggers: [], metaByFile, query: "回测基线" });
+  const r = retrieve({ docs, indexRows, triggers: [], metaByFile, query: "校验基线" });
   const oldHit = r.hits.find((h) => h.file === "old-baseline.md");
   const newHit = r.hits.find((h) => h.file === "new-baseline.md");
   check("旧篇被标注取代者", oldHit?.supersededBy === "new-baseline.md", JSON.stringify(oldHit?.supersededBy));
@@ -123,14 +123,14 @@ console.log("\n== 4. supersedes 失效链 ==");
 // ---------------------------------------------------------------- 5. 片段与小节
 console.log("\n== 5. 命中片段与最相关小节 ==");
 {
-  const body = ["# 手册", "", "## 回测纪律", "", "回测必须使用同一套数据口径，禁止未来函数。", "", "## 部署流程", "", "先备份再发布。"].join("\n");
+  const body = ["# 手册", "", "## 校验纪律", "", "校验必须使用同一套数据口径，禁止未来函数。", "", "## 部署流程", "", "先备份再发布。"].join("\n");
   const docs = [doc("handbook.md", "手册", body)];
-  const indexRows = [{ file: "handbook.md", title: "手册", summary: "回测与部署" }];
+  const indexRows = [{ file: "handbook.md", title: "手册", summary: "校验与部署" }];
   const metaByFile = new Map([["handbook.md", meta()]]);
-  const r = retrieve({ docs, indexRows, triggers: [], metaByFile, query: "回测必须使用同一套数据口径" });
+  const r = retrieve({ docs, indexRows, triggers: [], metaByFile, query: "校验必须使用同一套数据口径" });
   const h = r.hits[0];
   check("返回命中片段", h && /数据口径/.test(h.snippet || ""), h?.snippet);
-  check("定位到正确小节", h && h.section && /回测纪律/.test(h.section.title), h?.section?.title);
+  check("定位到正确小节", h && h.section && /校验纪律/.test(h.section.title), h?.section?.title);
   check("小节带行号", h && h.section && h.section.line > 0, String(h?.section?.line));
 }
 
@@ -142,7 +142,7 @@ console.log("\n== 6. memory_write 的 aliases / supersedes ==");
     path.join(dir, "MEMORY.md"),
     "# Memory index\n\n## 二、按仓库（命中路径即必读）\n\n- [旧基线](old-baseline.md) — 旧基线（何时读：当问基线时）\n",
   );
-  fs.writeFileSync(path.join(dir, "old-baseline.md"), "---\nname: old-baseline\ndescription: 旧基线\nmetadata:\n  type: project\n---\n\n# 旧基线\n\n回测基线是 0.5。\n");
+  fs.writeFileSync(path.join(dir, "old-baseline.md"), "---\nname: old-baseline\ndescription: 旧基线\nmetadata:\n  type: project\n---\n\n# 旧基线\n\n校验基线是 0.5。\n");
   fs.writeFileSync(path.join(dir, ".triggers.md"), "# 触发表\n\n| 文件 | 什么时候必须先读 |\n| --- | --- |\n| `old-baseline.md` | 当问基线时 |\n");
   const { ctx, tools } = makeCtx();
   plugin.apply(ctx, { memoryDir: dir, enableUsageTracking: false, checkScriptDir: "", syncScript: "" });
@@ -151,9 +151,9 @@ console.log("\n== 6. memory_write 的 aliases / supersedes ==");
   const out = await write.execute({
     name: "new-baseline",
     description: "新基线",
-    body: "# 新基线\n\n回测基线是 0.8。",
+    body: "# 新基线\n\n校验基线是 0.8。",
     type: "project",
-    aliases: ["A股"],
+    aliases: ["示例域"],
     supersedes: ["old-baseline.md"],
     confirm: true,
   });
@@ -162,9 +162,9 @@ console.log("\n== 6. memory_write 的 aliases / supersedes ==");
   check("frontmatter 写入 aliases", /aliases: \[/.test(saved), saved.split("\n").slice(0, 16).join(" / "));
   check("frontmatter 写入 supersedes", /supersedes: \[old-baseline\.md\]/.test(saved), "");
   const search = tools.find((t) => t.name === "memory_search");
-  const s1 = await search.execute({ query: "A股", limit: 5 });
+  const s1 = await search.execute({ query: "示例域", limit: 5 });
   check("写入后别名可检索", /new-baseline\.md/.test(s1), s1.split("\n").filter((l) => l.startsWith("###")).join(" | "));
-  const s2 = await search.execute({ query: "回测基线", limit: 5 });
+  const s2 = await search.execute({ query: "校验基线", limit: 5 });
   check("旧篇标注被取代", /已被 `new-baseline\.md` 取代/.test(s2), s2.split("\n").filter((l) => l.includes("取代")).join(" | "));
   const bad = await write.execute({
     name: "bad-supersede",

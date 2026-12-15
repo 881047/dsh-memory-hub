@@ -226,7 +226,7 @@ async function main() {
       })
       const realText = textOf(real)
       check('B3 confirm=true 时落盘', existsSync(join(tmp, 'probe-real.md')), realText.slice(0, 160))
-      check('B4 落盘后索引含该行', readdirSync(tmp).includes('MEMORY.md') && requiresIndexSync(tmp), '')
+      check('B4 落事后索引含该行', readdirSync(tmp).includes('MEMORY.md') && requiresIndexSync(tmp), '')
 
       // ---- P1-5 回归：overwrite 用 "false" 字符串不得当成允许覆盖
       const ow = await callTool(w, 'memory_write', {

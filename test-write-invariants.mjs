@@ -1,5 +1,5 @@
 /**
- * test-write-invariants.mjs — 证明 memory_write 落盘后仍满足 memory-check.mjs 的全部不变式。
+ * test-write-invariants.mjs — 证明 memory_write 落事后仍满足 memory-check.mjs 的全部不变式。
  *
  * 为什么要单独测：memory-check.mjs 的 MEM_DIR 是硬编码的 `~/.dsh/memory`，没有 --root
  * 覆盖参数，所以不能在临时库上直接跑它。这里**逐条复刻**它的判定规则（读的是它源码，
@@ -13,7 +13,7 @@
  *   6. 触发表覆盖每篇正文
  *
  * 用法：node test-write-invariants.mjs
- * 退出码：0 = 新记忆落盘后全绿；1 = 有不变式被破坏
+ * 退出码：0 = 新记忆落事后全绿；1 = 有不变式被破坏
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -294,5 +294,5 @@ check("没有重复索引行", new Set(after.linked).size === after.linked.lengt
 fs.rmSync(tmpDir, { recursive: true, force: true });
 
 console.log("\n" + "=".repeat(60));
-console.log(failures === 0 ? "全部通过：memory_write 落盘后 memory-check 不变式仍全绿" : `${failures} 项失败`);
+console.log(failures === 0 ? "全部通过：memory_write 落事后 memory-check 不变式仍全绿" : `${failures} 项失败`);
 process.exit(failures ? 1 : 0);

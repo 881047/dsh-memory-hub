@@ -1,6 +1,6 @@
 ---
 name: win-scheduled-tasks-silent
-description: Windows 计划任务弹窗的静默办法：用 SYSTEM 账户或用隐藏窗口包装器启动。
+description: Windows 计划任务弹窗的静默办法：用 SYSTEM 账号或用隐藏窗口包装器启动。
 metadata:
   type: reference
   kind: semantic
