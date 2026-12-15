@@ -1,0 +1,32 @@
+# memory-hub-mcp — 把记忆库暴露为跨 Agent 的 MCP server
+#
+# 为什么需要这个 bundle：dsh-memory-hub 插件只在 DSH 内部可用。
+# 要让 Claude Code / Cursor / Codex / WorkBuddy 也能读写同一份记忆，
+# 需要把库做成标准 MCP server。本 bundle 只含配置，不含代码——
+# server 本体在 dsh-memory-hub 包里（mcp/mcp-server.mjs）。
+#
+# 设计取舍：
+#   · 传输用 stdio（MCP 标准），进程由 DSH 拉起，随 DSH 退出；
+#   · 与插件共用同一个 `<memoryDir>`，写入由文件锁串行化；
+#   · 7 个工具与插件同名同语义，避免"两套心智模型"。
+#
+# 注意：DSH 内部已经有 memory_* 原生工具（插件版），这里再挂一个 MCP server
+# 会让工具列表出现 mcp__memory__memory_search 与原生 memory_search 并存。
+# 若只想给外部 Agent 用，把下面的 `disabled` 改回 true。
+- insert:
+    - id: memory-hub-mcp
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: memory
+        transport: stdio
+        command: D:\nodejs\node-v24.19.0-win-x64\node.exe
+        args:
+          - <repo>\memory-upgrade\pkg\dsh-memory-hub\mcp\mcp-server.mjs
+        env:
+          MEMORY_HUB: <memoryDir>
+        toolCallTimeoutMs: 60000
+        startupTimeoutMs: 20000
+        failOnStartupError: false
+        # 7 个工具不多，但 DSH 内已有同名原生工具，避免重复占位
+        toolLoading: on-demand
+        catalogDescriptionMaxLength: 60

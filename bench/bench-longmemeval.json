@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "hub": "D:\\memory skill creative\\dsh-memory-hub-release\\examples\\demo-hub",
+  "docs": 12,
+  "seed": 20261214,
+  "generated": "2026-12-15T15:39:51",
+  "classes": {
+   "single-hop": 4,
+   "multi-hop": 1,
+   "abstention": 20
+  },
+  "total": 25,
+  "protocol": "LongMemEval 口径：按类统计，abstention 要求主动拒答",
+  "resolved_superseded_gold": 0,
+  "rewritten_queries": 0
+ },
+ "items": [
+  {
+   "id": "sh-000",
+   "class": "single-hop",
+   "query": "win-scheduled-tasks-silent 相关的记忆里，关于「SYSTEM」「改以」是怎么说的？",
+   "gold_files": [
+    "win-scheduled-tasks-silent.md"
+   ],
+   "gold_needles": [
+    "SYSTEM",
+    "改以"
+   ],
+   "note": "来自 win-scheduled-tasks-silent.md"
+  },
+  {
+   "id": "sh-001",
+   "class": "single-hop",
+   "query": "git-object-loss-defense 相关的记忆里，关于「不要对未推送」「hard」是怎么说的？",
+   "gold_files": [
+    "git-object-loss-defense.md"
+   ],
+   "gold_needles": [
+    "不要对未推送",
+    "hard"
+   ],
+   "note": "来自 git-object-loss-defense.md"
+  },
+  {
+   "id": "sh-002",
+   "class": "single-hop",
+   "query": "feedback-memory-sync-goes-to-global-store 相关的记忆里，关于「记忆要落在哪」「上次有人问了」是怎么说的？",
+   "gold_files": [
+    "feedback-memory-sync-goes-to-global-store.md"
+   ],
+   "gold_needles": [
+    "记忆要落在哪",
+    "上次有人问了"
+   ],
+   "note": "来自 feedback-memory-sync-goes-to-global-store.md"
+  },
+  {
+   "id": "sh-003",
+   "class": "single-hop",
+   "query": "example-style-guide 相关的记忆里，关于「写清楚对象」「的判据与反例」是怎么说的？",
+   "gold_files": [
+    "example-style-guide.md"
+   ],
+   "gold_needles": [
+    "写清楚对象",
+    "的判据与反例"
+   ],
+   "note": "来自 example-style-guide.md"
+  },
+  {
+   "id": "mh-004",
+   "class": "multi-hop",
+   "query": "关于 AlphaToken，记忆里有哪些不同的记录？",
+   "gold_files": [
+    "example-two-hop-a.md",
+    "example-two-hop-b.md"
+   ],
+   "gold_needles": [
+    "AlphaToken"
+   ],
+   "note": "实体 AlphaToken 出现在 2 篇"
+  },
+  {
+   "id": "ab-005",
+   "class": "abstention",
+   "query": "火星基地的水培蔬菜产量在 2029 年第三季度是多少",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-006",
+   "class": "abstention",
+   "query": "请列出用户 2019 年在南极科考站的采购清单",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-007",
+   "class": "abstention",
+   "query": "量子退火机 D-Wave  Advantage2 在本机的序列号",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-008",
+   "class": "abstention",
+   "query": "用户祖母的生日是哪一天",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-009",
+   "class": "abstention",
+   "query": "2026 年诺贝尔文学奖得主对 A 股的观点",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-010",
+   "class": "abstention",
+   "query": "火星基地的水培蔬菜产量在 2029 年第三季度是多少（第 2 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-011",
+   "class": "abstention",
+   "query": "请列出用户 2019 年在南极科考站的采购清单（第 2 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-012",
+   "class": "abstention",
+   "query": "量子退火机 D-Wave  Advantage2 在本机的序列号（第 2 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-013",
+   "class": "abstention",
+   "query": "用户祖母的生日是哪一天（第 2 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-014",
+   "class": "abstention",
+   "query": "2026 年诺贝尔文学奖得主对 A 股的观点（第 2 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-015",
+   "class": "abstention",
+   "query": "火星基地的水培蔬菜产量在 2029 年第三季度是多少（第 3 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-016",
+   "class": "abstention",
+   "query": "请列出用户 2019 年在南极科考站的采购清单（第 3 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-017",
+   "class": "abstention",
+   "query": "量子退火机 D-Wave  Advantage2 在本机的序列号（第 3 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-018",
+   "class": "abstention",
+   "query": "用户祖母的生日是哪一天（第 3 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-019",
+   "class": "abstention",
+   "query": "2026 年诺贝尔文学奖得主对 A 股的观点（第 3 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-020",
+   "class": "abstention",
+   "query": "火星基地的水培蔬菜产量在 2029 年第三季度是多少（第 4 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-021",
+   "class": "abstention",
+   "query": "请列出用户 2019 年在南极科考站的采购清单（第 4 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-022",
+   "class": "abstention",
+   "query": "量子退火机 D-Wave  Advantage2 在本机的序列号（第 4 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-023",
+   "class": "abstention",
+   "query": "用户祖母的生日是哪一天（第 4 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  },
+  {
+   "id": "ab-024",
+   "class": "abstention",
+   "query": "2026 年诺贝尔文学奖得主对 A 股的观点（第 4 次确认）",
+   "gold_files": [],
+   "gold_needles": [],
+   "note": "库内无此内容，正确行为是明确说没有"
+  }
+ ]
+}

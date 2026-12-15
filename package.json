@@ -1,0 +1,66 @@
+{
+  "name": "dsh-memory-hub",
+  "displayName": "DSH Memory Hub",
+  "description": "Long-term memory plugin for DeepSeek Harness (DSH): file-backed library, 12-lane hybrid retrieval (BM25 + entity graph PPR + bi-temporal facts + hashing vectors), RRF + 4 gates, 9 DSH tools + 8 MCP tools. MIT.",
+  "version": "6.3.0",
+  "author": "dsh-memory-hub contributors",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "long-term-memory",
+    "retrieval",
+    "bm25",
+    "rrf"
+  ],
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.1"
+  },
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "mcp",
+    "bench",
+    "examples",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "private": false,
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./retrieval": "./lib/retrieval.mjs",
+    "./temporal-facts": "./lib/temporal-facts.mjs",
+    "./semantic-hash": "./lib/semantic-hash.mjs",
+    "./entity-graph": "./lib/entity-graph.mjs",
+    "./consolidation": "./lib/consolidation.mjs",
+    "./hybrid-vectors": "./lib/hybrid-vectors.mjs",
+    "./mcp": "./mcp/mcp-server.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/881047/dsh-memory-hub.git"
+  },
+  "homepage": "https://github.com/881047/dsh-memory-hub",
+  "bugs": {
+    "url": "https://github.com/881047/dsh-memory-hub/issues"
+  },
+  "scripts": {
+    "test": "node examples/make-demo-hub.mjs && node test-plugin.mjs",
+    "demo-hub": "node examples/make-demo-hub.mjs"
+  }
+}

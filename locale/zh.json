@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 记忆中枢",
+    "description": "把 Qoder / ZCode / WorkBuddy / 豆包 的记忆合并成一个可检索的 DSH 原生库：四路召回 + RRF 融合，按需注入；提供 memory_search / memory_recall / memory_write / memory_health / memory_stats / memory_analytics / memory_digest / memory_consolidate 八件工具。"
+  }
+}

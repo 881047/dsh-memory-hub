@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+# per-machine state (never commit)
+.memory-usage.json
+.memory-health.json
+.hub-manifest.json

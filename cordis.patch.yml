@@ -1,0 +1,65 @@
+# 统一记忆库（Memory Hub）— 适用于 DSH 0.3.x（本包 engines.dsh 声明 ^0.3.0-rc.1）
+#
+# 把本机 Qoder（含 CN 版多 store）/ ZCode / WorkBuddy（用户画像 + 项目交接日志）/ 豆包
+# 的记忆合并成 DSH 原生格式（`~/.dsh/memory/`），并把它按需路由进每个会话。
+#
+# 旧的 `dsh-memory-router` 已不再出现在 DSH 0.3.x 的组合里，因此不再需要
+# `- id: memory-router / disabled: true`（0.3.x 的 loader 对匹配不到的行只会告警并跳过，
+# 留着只会制造启动噪声）。
+- insert:
+    - id: memory-hub
+      name: dsh-memory-hub
+      config:
+        # 统一库根目录。null = 由 DSH_HOME 推导（DSH_HOME 本身已经是 .dsh 目录）。
+        memoryDir: null
+
+        # ---- 检索（research §4 P1/P2/P7 的实测参数）----
+        # RRF 融合常数。k=1 照 Graphiti 源码 rank_const=1；经典 RRF 用 60，
+        # 但 37 篇量级上 k=1 区分度明显更好（已实测）。
+        rrfK: 1
+        # BM25 参数
+        bm25K1: 1.2
+        bm25B: 0.75
+        # 字段权重：索引行 title/description，正文 headings/body
+        weightTitle: 3.0
+        weightDescription: 1.5
+        weightHeadings: 2.0
+        weightBody: 1.0
+        # 单篇词命中封顶：防止 100 KB 的 example-style-guide.md 靠词频霸榜
+        bodyTermCap: 20
+        # 图邻接：top-3 种子沿 [[wiki-link]] 出/入边扩 1 跳，扩展分 = 父分 × 0.5
+        graphSeeds: 3
+        graphHopDecay: 0.5
+        # 诚实闸门：低于此绝对分不算命中（RRF 会压平量级，不能只靠秩）
+        minScore: 0.12
+        # 证据质量：必须匹配到 1 个 ≥4 字词，或 2 个互不包含的独立内容词
+        minContentTerms: 2
+        minStrongTermLength: 4
+
+        # ---- 三档注入预算（实测：全库 ≈61k token，索引 ≈2.5k token）----
+        # L0 常驻路由头（库路径 + 纪律 + resident 条目一行摘要）
+        residentBudgetTokens: 600
+        # L1 每步动态命中（只给索引行，不含正文）
+        perTurnBudgetTokens: 400
+        # L2 memory_recall 单篇上限
+        recallBudgetTokensPerDoc: 2000
+        # L2 memory_recall 单次总上限
+        recallBudgetTokensTotal: 6000
+        # L1 最多注入几条
+        maxHits: 3
+
+        # ---- 行为开关 ----
+        # 是否用触发表做 Lane A
+        enableTriggerMatch: true
+        # 命中埋点写 .memory-usage.json（供 memory_stats 与将来淘汰策略用）
+        enableUsageTracking: true
+        # 定期体检报告有问题时在会话里播报一行（干净时一个字都不加）
+        enableHealthNote: true
+
+        # ---- 体检脚本 ----
+        # 留空 = 自动探测（插件会从自身真实路径上溯找 `tools/`，并扫
+        # `~/Documents/*/default-workspace`）。**不要在这里写绝对路径**：
+        # 换机器 / 改目录 / 迁移仓库后写死的路径会静默失效（memory_health 少跑一项看不出）。
+        checkScriptDir: ""
+        # 三库同步工具（memory_health 会跑它做来源漂移检查）；留空同上自动探测
+        syncScript: ""
